@@ -80,25 +80,30 @@
         </div>
 
         <!-- 四季徽章進度列 -->
-        <div class="flex items-center gap-2 sm:gap-3 bg-white/85 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border border-white/60">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 bg-white/85 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-md border border-white/60 overflow-x-auto max-w-full">
             <div id="badge-0" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Spring 春季">
-                <span class="text-xl sm:text-2xl bg-pink-100 p-1.5 rounded-xl border-2 border-pink-300">🌸</span>
+                <span class="text-lg sm:text-xl bg-pink-100 p-1.5 rounded-xl border-2 border-pink-300">🌸</span>
                 <span class="text-[10px] font-bold mt-0.5 text-pink-700 en-font">Spring</span>
             </div>
-            <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-0"></div>
+            <div class="w-3 h-1 bg-slate-300 rounded-full" id="line-0"></div>
             <div id="badge-1" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Summer 夏季">
-                <span class="text-xl sm:text-2xl bg-emerald-100 p-1.5 rounded-xl border-2 border-emerald-300">🐉</span>
+                <span class="text-lg sm:text-xl bg-emerald-100 p-1.5 rounded-xl border-2 border-emerald-300">🐉</span>
                 <span class="text-[10px] font-bold mt-0.5 text-emerald-700 en-font">Summer</span>
             </div>
-            <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-1"></div>
+            <div class="w-3 h-1 bg-slate-300 rounded-full" id="line-1"></div>
             <div id="badge-2" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Autumn 秋季">
-                <span class="text-xl sm:text-2xl bg-amber-100 p-1.5 rounded-xl border-2 border-amber-300">🥮</span>
+                <span class="text-lg sm:text-xl bg-amber-100 p-1.5 rounded-xl border-2 border-amber-300">🥮</span>
                 <span class="text-[10px] font-bold mt-0.5 text-amber-700 en-font">Autumn</span>
             </div>
-            <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-2"></div>
+            <div class="w-3 h-1 bg-slate-300 rounded-full" id="line-2"></div>
             <div id="badge-3" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Winter 冬季">
-                <span class="text-xl sm:text-2xl bg-red-100 p-1.5 rounded-xl border-2 border-red-300">🧧</span>
+                <span class="text-lg sm:text-xl bg-red-100 p-1.5 rounded-xl border-2 border-red-300">🧧</span>
                 <span class="text-[10px] font-bold mt-0.5 text-red-700 en-font">Winter</span>
+            </div>
+            <div class="w-3 h-1 bg-slate-300 rounded-full" id="line-3"></div>
+            <div id="badge-4" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Christmas 聖誕節">
+                <span class="text-lg sm:text-xl bg-green-100 p-1.5 rounded-xl border-2 border-green-400">🎄</span>
+                <span class="text-[10px] font-bold mt-0.5 text-green-700 en-font">Xmas</span>
             </div>
         </div>
     </header>
@@ -112,30 +117,35 @@
             <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">四季與節慶・英語單字卡闖關</h2>
             <p class="en-font text-rose-500 font-bold text-lg mb-4">Seasons & Festivals Flashcard Challenge</p>
             <p class="text-slate-600 mb-6 text-sm sm:text-base leading-relaxed">
-                每個季節都包含<strong>「單字卡預習（附真人發音）」</strong>與<strong>「趣味闖關測驗」</strong>！<br>
-                學會 16 個實用的季節與節慶英語單字，成為雙語文化小達人！
+                每個節慶都包含<strong>「單字卡預習（附真人發音）」</strong>與<strong>「趣味闖關測驗」</strong>！<br>
+                學會 <strong>22 個</strong>實用的季節、傳統節慶與<strong>聖誕節</strong>英語單字，成為雙語文化小達人！
             </p>
             
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-xs font-bold">
-                <div class="bg-pink-50 p-3 rounded-2xl border border-pink-200 text-pink-700">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-8 text-xs font-bold">
+                <div class="bg-pink-50 p-2.5 rounded-2xl border border-pink-200 text-pink-700">
                     <div class="text-2xl mb-1">🌸</div>
                     <div class="en-font text-sm">Spring</div>
                     <div>春季單字卡</div>
                 </div>
-                <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-emerald-700">
+                <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200 text-emerald-700">
                     <div class="text-2xl mb-1">🐉</div>
                     <div class="en-font text-sm">Summer</div>
                     <div>夏季配對戰</div>
                 </div>
-                <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 text-amber-700">
+                <div class="bg-amber-50 p-2.5 rounded-2xl border border-amber-200 text-amber-700">
                     <div class="text-2xl mb-1">🥮</div>
                     <div class="en-font text-sm">Autumn</div>
                     <div>秋季聽音辨字</div>
                 </div>
-                <div class="bg-red-50 p-3 rounded-2xl border border-red-200 text-red-700">
+                <div class="bg-red-50 p-2.5 rounded-2xl border border-red-200 text-red-700">
                     <div class="text-2xl mb-1">🧧</div>
                     <div class="en-font text-sm">Winter</div>
                     <div>冬季拼字王</div>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-green-50 p-2.5 rounded-2xl border-2 border-green-300 text-green-800 shadow-sm">
+                    <div class="text-2xl mb-1">🎄</div>
+                    <div class="en-font text-sm">Christmas</div>
+                    <div>聖誕派對大挑戰</div>
                 </div>
             </div>
 
@@ -179,26 +189,30 @@
             <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mt-3 mb-1">四季節慶英語大師</h2>
             <p class="en-font text-amber-600 font-bold text-lg mb-4">Seasons & Festivals Vocab Master</p>
             <p class="text-slate-600 text-sm sm:text-base mb-6">
-                太棒了！你已經成功掌握春夏秋冬 16 個核心節慶英語單字，並通過所有聽說讀寫挑戰！
+                太棒了！你已經成功掌握春夏秋冬與聖誕節 22 個核心節慶英語單字，並通過所有聽說讀寫挑戰！
             </p>
 
-            <!-- 四季徽章展示盒 -->
-            <div class="grid grid-cols-4 gap-3 bg-white p-4 rounded-2xl shadow-inner border border-amber-100 mb-6">
+            <!-- 五大徽章展示盒 -->
+            <div class="grid grid-cols-5 gap-2 bg-white p-4 rounded-2xl shadow-inner border border-amber-100 mb-6">
                 <div class="flex flex-col items-center">
-                    <span class="text-3xl mb-1">🌸</span>
-                    <span class="text-xs font-bold text-pink-600 en-font">Spring</span>
+                    <span class="text-2xl sm:text-3xl mb-1">🌸</span>
+                    <span class="text-[11px] font-bold text-pink-600 en-font">Spring</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-3xl mb-1">🐉</span>
-                    <span class="text-xs font-bold text-emerald-600 en-font">Summer</span>
+                    <span class="text-2xl sm:text-3xl mb-1">🐉</span>
+                    <span class="text-[11px] font-bold text-emerald-600 en-font">Summer</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-3xl mb-1">🥮</span>
-                    <span class="text-xs font-bold text-amber-600 en-font">Autumn</span>
+                    <span class="text-2xl sm:text-3xl mb-1">🥮</span>
+                    <span class="text-[11px] font-bold text-amber-600 en-font">Autumn</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-3xl mb-1">🧧</span>
-                    <span class="text-xs font-bold text-red-600 en-font">Winter</span>
+                    <span class="text-2xl sm:text-3xl mb-1">🧧</span>
+                    <span class="text-[11px] font-bold text-red-600 en-font">Winter</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-2xl sm:text-3xl mb-1">🎄</span>
+                    <span class="text-[11px] font-bold text-green-700 en-font">Christmas</span>
                 </div>
             </div>
 
@@ -303,7 +317,26 @@
                     { en: "Reunion", phonetic: "/riːˈjuː.njən/", zh: "團圓", icon: "🍲", example: "We have a family reunion dinner." }
                 ],
                 triviaTitle: "Winter 冬季單字通關！",
-                triviaText: "農曆新年是 Lunar New Year，除夕圍爐叫 Reunion Dinner，壓歲錢紅包則是 Red Envelope！"
+                triviaText: "農曆新年是 Lunar New Year，除夕圍爐叫 Reunion Dinner，壓歲錢紅包則是 Red Envelope！接下來進入特別篇：聖誕節！"
+            },
+            {
+                id: 4,
+                nameEn: "Christmas",
+                nameZh: "特別篇・歡樂聖誕節",
+                tagClass: "bg-green-100 text-green-800 border border-green-300",
+                bg: "from-red-100 via-green-100 to-emerald-200",
+                subtitle: "🎄 Christmas：叮叮噹！聖誕節必學歡樂單字",
+                particles: ["🎄", "❄️", "🎅", "🎁", "🔔"],
+                words: [
+                    { en: "Christmas Tree", phonetic: "/ˈkrɪs.məs triː/", zh: "聖誕樹", icon: "🎄", example: "We decorate the Christmas tree." },
+                    { en: "Santa Claus", phonetic: "/ˈsæn.tə klɔːz/", zh: "聖誕老人", icon: "🎅", example: "Santa Claus brings gifts at night." },
+                    { en: "Reindeer", phonetic: "/ˈreɪn.dɪr/", zh: "馴鹿", icon: "🦌", example: "Rudolph is a red-nosed reindeer." },
+                    { en: "Present", phonetic: "/ˈprez.ənt/", zh: "禮物", icon: "🎁", example: "There are many presents under the tree." },
+                    { en: "Snowman", phonetic: "/ˈsnoʊ.mæn/", zh: "雪人", icon: "⛄", example: "Let's build a cute snowman!" },
+                    { en: "Stocking", phonetic: "/ˈstɑː.kɪŋ/", zh: "聖誕襪", icon: "🧦", example: "Hang your stocking by the fireplace." }
+                ],
+                triviaTitle: "Merry Christmas! 聖誕節全通關！",
+                triviaText: "太厲害了！你學會了 Christmas Tree (聖誕樹)、Santa Claus (聖誕老人)、Reindeer (馴鹿)、Present (禮物)、Snowman (雪人) 與 Stocking (聖誕襪)！"
             }
         ];
 
@@ -406,17 +439,17 @@
             const badge = document.getElementById(`badge-${index}`);
             badge.classList.remove('opacity-40');
             badge.classList.add('scale-110', 'glow-effect');
-            if (index < 3) {
+            if (index < 4) {
                 document.getElementById(`line-${index}`).classList.replace('bg-slate-300', 'bg-amber-400');
             }
         }
 
         function resetBadges() {
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; i < 5; i++) {
                 const badge = document.getElementById(`badge-${i}`);
                 badge.classList.add('opacity-40');
                 badge.classList.remove('scale-110', 'glow-effect');
-                if (i < 3) {
+                if (i < 4) {
                     document.getElementById(`line-${i}`).classList.replace('bg-amber-400', 'bg-slate-300');
                 }
             }
@@ -467,7 +500,9 @@
             arena.innerHTML = '';
 
             const grid = document.createElement('div');
-            grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-6";
+            grid.className = data.words.length > 4 
+                ? "grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full mb-6" 
+                : "grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-6";
 
             data.words.forEach((word) => {
                 const cardWrapper = document.createElement('div');
@@ -537,18 +572,19 @@
             else if (index === 1) setupSummerChallenge();
             else if (index === 2) setupAutumnChallenge();
             else if (index === 3) setupWinterChallenge();
+            else if (index === 4) setupChristmasChallenge();
         }
 
         function completeStage() {
             const data = seasonData[currentStage];
             playSound('win');
             unlockBadge(currentStage);
-            const isLast = currentStage === 3;
+            const isLast = currentStage === seasonData.length - 1;
             showModal(
                 data.particles[0],
                 `✨ ${data.triviaTitle}`,
                 data.triviaText,
-                isLast ? "領取英語大師證書 🏆" : "學習下一季節單字 ➡️",
+                isLast ? "領取英語大師證書 🏆" : "學習下一關單字 ➡️",
                 () => {
                     if (isLast) {
                         document.getElementById('screen-game').classList.add('hidden');
@@ -815,6 +851,78 @@
             }
 
             renderSpelling();
+        }
+
+        // 第五關挑戰：聖誕節・裝飾聖誕樹單字大考驗（綜合聽讀＋裝飾互動）
+        function setupChristmasChallenge() {
+            const words = seasonData[4].words;
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            let qIdx = 0;
+
+            document.getElementById('stage-title').innerText = "聖誕派對：裝飾聖誕樹單字挑戰";
+            document.getElementById('stage-desc').innerText = "每答對一個聖誕節單字，就能為聖誕樹掛上一顆閃亮裝飾品！掛滿 6 個即可點亮聖誕樹！";
+
+            function renderXmasQ() {
+                const target = shuffled[qIdx];
+                const arena = document.getElementById('game-arena');
+                
+                // 顯示目前聖誕樹裝飾進度
+                const ornamentsHtml = shuffled.map((item, i) => 
+                    i < qIdx 
+                        ? `<span class="text-2xl animate-bounce inline-block">${item.icon}</span>` 
+                        : `<span class="text-xl opacity-25">⚪</span>`
+                ).join('');
+
+                arena.innerHTML = `
+                    <div class="w-full bg-gradient-to-r from-red-50 via-green-50 to-red-50 border-2 border-green-300 rounded-2xl p-4 mb-5 text-center">
+                        <div class="text-xs font-black text-green-700 mb-1">🎄 聖誕樹裝飾進度 (${qIdx} / ${shuffled.length})</div>
+                        <div class="flex justify-center items-center gap-2 py-1 bg-white/80 rounded-xl mb-3">
+                            <span class="text-2xl">🌟</span>
+                            ${ornamentsHtml}
+                            <span class="text-2xl">🎄</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-3">
+                            <button id="xmas-speak-btn" class="game-btn w-12 h-12 rounded-full bg-red-500 hover:bg-red-600 text-white text-xl flex items-center justify-center cursor-pointer" title="聽英語發音">
+                                🔊
+                            </button>
+                            <div class="text-left">
+                                <div class="text-xs text-slate-500 font-bold">請選出對應的英文單字：</div>
+                                <div class="text-2xl font-black text-slate-800">${target.icon} ${target.zh}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full" id="xmas-choices"></div>
+                `;
+
+                document.getElementById('xmas-speak-btn').onclick = () => speakWord(target.en);
+                setTimeout(() => speakWord(target.en), 250);
+
+                const choicesBox = document.getElementById('xmas-choices');
+                [...words].sort(() => Math.random() - 0.5).forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "game-btn p-3.5 bg-white hover:bg-green-50 border-2 border-green-200 rounded-2xl flex flex-col items-center justify-center cursor-pointer";
+                    btn.innerHTML = `
+                        <span class="en-font text-base sm:text-lg font-bold text-green-800">${opt.en}</span>
+                        <span class="text-[11px] text-slate-400 font-mono mt-0.5">${opt.phonetic}</span>
+                    `;
+                    btn.onclick = () => {
+                        speakWord(opt.en);
+                        if (opt.en === target.en) {
+                            playSound('success');
+                            updateScore(70);
+                            qIdx++;
+                            if (qIdx < shuffled.length) renderXmasQ();
+                            else completeStage();
+                        } else {
+                            playSound('error');
+                            btn.classList.add('opacity-40', 'bg-red-50');
+                        }
+                    };
+                    choicesBox.appendChild(btn);
+                });
+            }
+
+            renderXmasQ();
         }
 
         // 初始化頁面粒子效果
