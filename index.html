@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>四季與節慶闖關大冒險</title>
+    <title>四季與節慶英語單字卡闖關</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Tone.js 用於生成遊戲音效 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <!-- 引入 Google Fonts Noto Sans TC & ZCOOL KuaiLe 增加趣味感 -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <!-- 引入 Google Fonts Noto Sans TC & Fredoka (圓潤英文字體) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
@@ -17,13 +17,13 @@
             user-select: none;
             transition: background 1s ease;
         }
-        .title-font {
-            font-family: 'ZCOOL KuaiLe', 'Noto Sans TC', cursive;
+        .en-font {
+            font-family: 'Fredoka', sans-serif;
         }
         /* 自訂動畫效果 */
         @keyframes float {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
         }
         .animate-float {
             animation: float 3s ease-in-out infinite;
@@ -35,20 +35,20 @@
         .glow-effect {
             animation: pulse-glow 2s infinite;
         }
-        /* 卡片翻轉特效 (秋季關卡) */
+        /* 3D 翻轉單字卡特效 */
         .perspective { perspective: 1000px; }
-        .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s; }
+        .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
         
         /* 遊戲按鈕按壓感 */
         .game-btn {
             transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            box-shadow: 0 5px 0 rgba(0,0,0,0.18);
         }
         .game-btn:active {
             transform: translateY(4px);
-            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.18);
         }
         /* 飄落粒子背景 */
         .particle {
@@ -69,34 +69,36 @@
 
     <!-- 頂部導覽與進度條 -->
     <header class="relative z-10 w-full max-w-4xl mx-auto p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div class="flex items-center gap-3 bg-white/80 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-md border border-white/50">
-            <span class="text-3xl">🏮</span>
+        <div class="flex items-center gap-3 bg-white/85 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-md border border-white/60">
+            <span class="text-3xl">🃏</span>
             <div>
-                <h1 class="text-xl sm:text-2xl font-black text-rose-600 tracking-wide title-font">四季節慶大冒險</h1>
-                <p class="text-xs text-slate-500 font-bold" id="season-subtitle">準備好探索四季之美了嗎？</p>
+                <h1 class="text-lg sm:text-xl font-black text-rose-600 tracking-wide">
+                    四季與節慶 <span class="en-font text-amber-600">Vocab Quest</span>
+                </h1>
+                <p class="text-xs text-slate-500 font-bold" id="season-subtitle">邊翻單字卡邊闖關，輕鬆掌握英語詞彙！</p>
             </div>
         </div>
 
         <!-- 四季徽章進度列 -->
-        <div class="flex items-center gap-2 sm:gap-3 bg-white/80 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border border-white/50">
-            <div id="badge-0" class="flex flex-col items-center opacity-40 transition-all duration-500" title="春・元宵節">
-                <span class="text-2xl sm:text-3xl bg-pink-100 p-1.5 rounded-xl border-2 border-pink-300">🌸</span>
-                <span class="text-[10px] font-bold mt-0.5 text-pink-700">春之章</span>
+        <div class="flex items-center gap-2 sm:gap-3 bg-white/85 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border border-white/60">
+            <div id="badge-0" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Spring 春季">
+                <span class="text-xl sm:text-2xl bg-pink-100 p-1.5 rounded-xl border-2 border-pink-300">🌸</span>
+                <span class="text-[10px] font-bold mt-0.5 text-pink-700 en-font">Spring</span>
             </div>
             <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-0"></div>
-            <div id="badge-1" class="flex flex-col items-center opacity-40 transition-all duration-500" title="夏・端午節">
-                <span class="text-2xl sm:text-3xl bg-emerald-100 p-1.5 rounded-xl border-2 border-emerald-300">🐉</span>
-                <span class="text-[10px] font-bold mt-0.5 text-emerald-700">夏之章</span>
+            <div id="badge-1" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Summer 夏季">
+                <span class="text-xl sm:text-2xl bg-emerald-100 p-1.5 rounded-xl border-2 border-emerald-300">🐉</span>
+                <span class="text-[10px] font-bold mt-0.5 text-emerald-700 en-font">Summer</span>
             </div>
             <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-1"></div>
-            <div id="badge-2" class="flex flex-col items-center opacity-40 transition-all duration-500" title="秋・中秋節">
-                <span class="text-2xl sm:text-3xl bg-amber-100 p-1.5 rounded-xl border-2 border-amber-300">🥮</span>
-                <span class="text-[10px] font-bold mt-0.5 text-amber-700">秋之章</span>
+            <div id="badge-2" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Autumn 秋季">
+                <span class="text-xl sm:text-2xl bg-amber-100 p-1.5 rounded-xl border-2 border-amber-300">🥮</span>
+                <span class="text-[10px] font-bold mt-0.5 text-amber-700 en-font">Autumn</span>
             </div>
             <div class="w-4 h-1 bg-slate-300 rounded-full" id="line-2"></div>
-            <div id="badge-3" class="flex flex-col items-center opacity-40 transition-all duration-500" title="冬・農曆新年">
-                <span class="text-2xl sm:text-3xl bg-red-100 p-1.5 rounded-xl border-2 border-red-300">🧧</span>
-                <span class="text-[10px] font-bold mt-0.5 text-red-700">冬之章</span>
+            <div id="badge-3" class="flex flex-col items-center opacity-40 transition-all duration-500" title="Winter 冬季">
+                <span class="text-xl sm:text-2xl bg-red-100 p-1.5 rounded-xl border-2 border-red-300">🧧</span>
+                <span class="text-[10px] font-bold mt-0.5 text-red-700 en-font">Winter</span>
             </div>
         </div>
     </header>
@@ -105,95 +107,108 @@
     <main class="relative z-10 flex-grow flex items-center justify-center p-4 w-full max-w-4xl mx-auto">
         
         <!-- 畫面 1: 歡迎主畫面 -->
-        <div id="screen-start" class="w-full max-w-xl bg-white/90 backdrop-blur-lg rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-white text-center transition-all">
-            <div class="text-6xl sm:text-7xl mb-4 animate-float inline-block">🎡</div>
-            <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3 title-font">四季與節慶闖關遊戲</h2>
+        <div id="screen-start" class="w-full max-w-xl bg-white/95 backdrop-blur-lg rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-white text-center transition-all">
+            <div class="text-6xl sm:text-7xl mb-3 animate-float inline-block">📚</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">四季與節慶・英語單字卡闖關</h2>
+            <p class="en-font text-rose-500 font-bold text-lg mb-4">Seasons & Festivals Flashcard Challenge</p>
             <p class="text-slate-600 mb-6 text-sm sm:text-base leading-relaxed">
-                從春暖花開的元宵天燈、熱血沸騰的端午龍舟、月圓人團圓的中秋佳節，到喜氣洋洋的農曆春節！<br>
-                通過四大季節考驗，成為「節慶文化大師」吧！
+                每個季節都包含<strong>「單字卡預習（附真人發音）」</strong>與<strong>「趣味闖關測驗」</strong>！<br>
+                學會 16 個實用的季節與節慶英語單字，成為雙語文化小達人！
             </p>
             
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-xs font-bold">
                 <div class="bg-pink-50 p-3 rounded-2xl border border-pink-200 text-pink-700">
-                    <div class="text-2xl mb-1">🏮</div>春・點亮天燈
+                    <div class="text-2xl mb-1">🌸</div>
+                    <div class="en-font text-sm">Spring</div>
+                    <div>春季單字卡</div>
                 </div>
                 <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-200 text-emerald-700">
-                    <div class="text-2xl mb-1">🚣</div>夏・龍舟競渡
+                    <div class="text-2xl mb-1">🐉</div>
+                    <div class="en-font text-sm">Summer</div>
+                    <div>夏季配對戰</div>
                 </div>
                 <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 text-amber-700">
-                    <div class="text-2xl mb-1">🌕</div>秋・月圓配對
+                    <div class="text-2xl mb-1">🥮</div>
+                    <div class="en-font text-sm">Autumn</div>
+                    <div>秋季聽音辨字</div>
                 </div>
                 <div class="bg-red-50 p-3 rounded-2xl border border-red-200 text-red-700">
-                    <div class="text-2xl mb-1">🧨</div>冬・年節問答
+                    <div class="text-2xl mb-1">🧧</div>
+                    <div class="en-font text-sm">Winter</div>
+                    <div>冬季拼字王</div>
                 </div>
             </div>
 
             <button onclick="startGame()" class="game-btn w-full sm:w-auto px-10 py-4 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-xl rounded-2xl tracking-wider cursor-pointer">
-                🚀 開始四季冒險
+                🚀 開始單字大冒險 (Start)
             </button>
         </div>
 
         <!-- 畫面 2: 關卡互動容器 -->
         <div id="screen-game" class="hidden w-full max-w-2xl bg-white/95 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white transition-all">
             <!-- 關卡標頭資訊 -->
-            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4 mb-5">
+            <div class="flex justify-between items-center border-b-2 border-slate-100 pb-4 mb-4">
                 <div>
-                    <span id="stage-tag" class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-pink-100 text-pink-700">第一關：春季</span>
-                    <h3 id="stage-title" class="text-2xl sm:text-3xl font-black text-slate-800 mt-1 title-font">元宵祈福放天燈</h3>
+                    <div class="flex items-center gap-2">
+                        <span id="stage-tag" class="px-3 py-1 rounded-full text-xs font-black tracking-wider bg-pink-100 text-pink-700">Stage 1: Spring</span>
+                        <span id="mode-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">📖 單字卡學習</span>
+                    </div>
+                    <h3 id="stage-title" class="text-xl sm:text-2xl font-black text-slate-800 mt-1.5">春季與元宵單字卡</h3>
                 </div>
                 <div class="text-right">
-                    <div class="text-xs text-slate-400 font-bold">目前得分</div>
-                    <div id="score-display" class="text-2xl font-black text-amber-500">0</div>
+                    <div class="text-xs text-slate-400 font-bold">SCORE 得分</div>
+                    <div id="score-display" class="text-2xl font-black text-amber-500 en-font">0</div>
                 </div>
             </div>
 
             <!-- 關卡任務說明 -->
-            <p id="stage-desc" class="text-slate-600 text-sm sm:text-base mb-5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 font-medium">
+            <p id="stage-desc" class="text-slate-600 text-sm mb-5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70 font-medium">
                 任務說明載入中...
             </p>
 
             <!-- 動態遊戲遊玩區域 -->
-            <div id="game-arena" class="min-h-[280px] flex flex-col items-center justify-center relative">
-                <!-- 由 JS 動態注入各關卡互動介面 -->
+            <div id="game-arena" class="min-h-[300px] flex flex-col items-center justify-center relative">
+                <!-- 由 JS 動態注入單字卡預習或闖關介面 -->
             </div>
         </div>
 
         <!-- 畫面 3: 通關結算證書 -->
         <div id="screen-victory" class="hidden w-full max-w-xl bg-gradient-to-b from-amber-50 to-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-amber-300 text-center">
             <div class="text-6xl mb-3 animate-bounce">🏆</div>
-            <span class="px-4 py-1 bg-amber-200 text-amber-900 rounded-full text-xs font-black tracking-widest">榮譽通關證書</span>
-            <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mt-3 mb-2 title-font">四季節慶大師</h2>
+            <span class="px-4 py-1 bg-amber-200 text-amber-900 rounded-full text-xs font-black tracking-widest en-font">CERTIFICATE OF EXCELLENCE</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mt-3 mb-1">四季節慶英語大師</h2>
+            <p class="en-font text-amber-600 font-bold text-lg mb-4">Seasons & Festivals Vocab Master</p>
             <p class="text-slate-600 text-sm sm:text-base mb-6">
-                恭喜你成功體驗了春夏秋冬的傳統節慶魅力，收集了所有季節徽章！
+                太棒了！你已經成功掌握春夏秋冬 16 個核心節慶英語單字，並通過所有聽說讀寫挑戰！
             </p>
 
             <!-- 四季徽章展示盒 -->
             <div class="grid grid-cols-4 gap-3 bg-white p-4 rounded-2xl shadow-inner border border-amber-100 mb-6">
                 <div class="flex flex-col items-center">
-                    <span class="text-4xl mb-1">🌸</span>
-                    <span class="text-xs font-bold text-pink-600">春・元宵</span>
+                    <span class="text-3xl mb-1">🌸</span>
+                    <span class="text-xs font-bold text-pink-600 en-font">Spring</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-4xl mb-1">🐉</span>
-                    <span class="text-xs font-bold text-emerald-600">夏・端午</span>
+                    <span class="text-3xl mb-1">🐉</span>
+                    <span class="text-xs font-bold text-emerald-600 en-font">Summer</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-4xl mb-1">🥮</span>
-                    <span class="text-xs font-bold text-amber-600">秋・中秋</span>
+                    <span class="text-3xl mb-1">🥮</span>
+                    <span class="text-xs font-bold text-amber-600 en-font">Autumn</span>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-4xl mb-1">🧧</span>
-                    <span class="text-xs font-bold text-red-600">冬・春節</span>
+                    <span class="text-3xl mb-1">🧧</span>
+                    <span class="text-xs font-bold text-red-600 en-font">Winter</span>
                 </div>
             </div>
 
             <div class="bg-amber-100/70 rounded-2xl p-4 mb-6">
-                <div class="text-xs text-amber-800 font-bold">最終冒險總積分</div>
-                <div id="final-score" class="text-4xl font-black text-amber-600 mt-1">1000 分</div>
+                <div class="text-xs text-amber-800 font-bold">FINAL SCORE 最終總積分</div>
+                <div id="final-score" class="text-4xl font-black text-amber-600 mt-1 en-font">1000 PTS</div>
             </div>
 
             <button onclick="resetGame()" class="game-btn w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-lg rounded-2xl cursor-pointer">
-                🔄 再玩一次
+                🔄 再挑戰一次 (Play Again)
             </button>
         </div>
 
@@ -203,8 +218,8 @@
     <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border-4 border-amber-200 transform transition-all scale-95" id="modal-box">
             <div id="modal-icon" class="text-6xl mb-3">🎉</div>
-            <h4 id="modal-title" class="text-2xl font-black text-slate-800 mb-2 title-font">關卡完成！</h4>
-            <p id="modal-msg" class="text-slate-600 text-sm mb-6 leading-relaxed">節慶知識小百科...</p>
+            <h4 id="modal-title" class="text-2xl font-black text-slate-800 mb-2">關卡完成！</h4>
+            <p id="modal-msg" class="text-slate-600 text-sm mb-6 leading-relaxed">單字重點回顧...</p>
             <button id="modal-btn" class="game-btn w-full py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black rounded-xl text-base cursor-pointer">
                 前往下一關 ➡️
             </button>
@@ -213,20 +228,91 @@
 
     <!-- 頁尾與音效控制 -->
     <footer class="relative z-10 text-center p-4 text-xs text-slate-600/80 flex justify-center items-center gap-4">
-        <span>✨ 探索傳統文化・體驗四季之美</span>
-        <button id="sound-toggle" onclick="toggleSound()" class="bg-white/70 hover:bg-white px-3 py-1 rounded-full font-bold text-slate-700 shadow-sm cursor-pointer">
+        <span>✨ 點擊喇叭圖示可聽取英語發音</span>
+        <button id="sound-toggle" onclick="toggleSound()" class="bg-white/80 hover:bg-white px-3 py-1 rounded-full font-bold text-slate-700 shadow-sm cursor-pointer">
             🔊 音效：開啟
         </button>
     </footer>
 
     <script>
-        // ================= 遊戲全域狀態與音效系統 =================
-        let currentStage = 0; // 0:春, 1:夏, 2:秋, 3:冬
+        // ================= 四季英語單字資料庫 =================
+        const seasonData = [
+            {
+                id: 0,
+                nameEn: "Spring",
+                nameZh: "春季・元宵節",
+                tagClass: "bg-pink-100 text-pink-700",
+                bg: "from-pink-100 via-rose-200 to-amber-100",
+                subtitle: "🌸 Spring：萬物復甦・元宵祈福單字",
+                particles: ["🌸", "🏮", "✨"],
+                words: [
+                    { en: "Spring", phonetic: "/sprɪŋ/", zh: "春天", icon: "🌸", example: "Flowers bloom in spring." },
+                    { en: "Lantern", phonetic: "/ˈlæn.tɚn/", zh: "燈籠 / 天燈", icon: "🏮", example: "We light a sky lantern." },
+                    { en: "Blossom", phonetic: "/ˈblɑː.səm/", zh: "花朵 / 開花", icon: "🌺", example: "Cherry blossoms are pink." },
+                    { en: "Wish", phonetic: "/wɪʃ/", zh: "許願 / 祝福", icon: "🙏", example: "Make a wish for the new year." }
+                ],
+                triviaTitle: "Spring 春季單字通關！",
+                triviaText: "你學會了 Spring (春天)、Lantern (燈籠)、Blossom (花朵) 與 Wish (許願)！元宵節在英文中稱為 Lantern Festival。"
+            },
+            {
+                id: 1,
+                nameEn: "Summer",
+                nameZh: "夏季・端午節",
+                tagClass: "bg-emerald-100 text-emerald-700",
+                bg: "from-emerald-100 via-teal-200 to-cyan-100",
+                subtitle: "🌿 Summer：仲夏端午・龍舟競渡單字",
+                particles: ["🍃", "💧", "🎋"],
+                words: [
+                    { en: "Summer", phonetic: "/ˈsʌm.ɚ/", zh: "夏天", icon: "☀️", example: "Summer is hot and sunny." },
+                    { en: "Dragon Boat", phonetic: "/ˈdræɡ.ən boʊt/", zh: "龍舟", icon: "🐉", example: "Row the dragon boat fast!" },
+                    { en: "Dumpling", phonetic: "/ˈdʌmp.lɪŋ/", zh: "粽子 / 餃子", icon: "🍙", example: "We eat rice dumplings." },
+                    { en: "Paddle", phonetic: "/ˈpæd.əl/", zh: "船槳 / 划槳", icon: "🚣", example: "Use a paddle to row." }
+                ],
+                triviaTitle: "Summer 夏季單字通關！",
+                triviaText: "端午節的英文是 Dragon Boat Festival，粽子則常翻譯為 Rice Dumpling 或 Zongzi！"
+            },
+            {
+                id: 2,
+                nameEn: "Autumn",
+                nameZh: "秋季・中秋節",
+                tagClass: "bg-amber-100 text-amber-800",
+                bg: "from-amber-100 via-orange-200 to-yellow-100",
+                subtitle: "🍁 Autumn：秋高氣爽・月圓團圓單字",
+                particles: ["🍁", "🍂", "✨"],
+                words: [
+                    { en: "Autumn", phonetic: "/ˈɔː.təm/", zh: "秋天", icon: "🍁", example: "Leaves fall in autumn." },
+                    { en: "Mooncake", phonetic: "/ˈmuːn.keɪk/", zh: "月餅", icon: "🥮", example: "Mooncakes are sweet and yummy." },
+                    { en: "Full Moon", phonetic: "/fʊl muːn/", zh: "滿月", icon: "🌕", example: "Look at the bright full moon." },
+                    { en: "Pomelo", phonetic: "/ˈpɑː.mə.loʊ/", zh: "柚子", icon: "🍊", example: "We eat pomelos in autumn." }
+                ],
+                triviaTitle: "Autumn 秋季單字通關！",
+                triviaText: "秋天除了 Autumn 之外，美式英語也常使用 Fall！中秋節則是 Mid-Autumn Festival 或 Moon Festival。"
+            },
+            {
+                id: 3,
+                nameEn: "Winter",
+                nameZh: "冬季・農曆新年",
+                tagClass: "bg-red-100 text-red-700",
+                bg: "from-red-100 via-rose-200 to-amber-200",
+                subtitle: "❄️ Winter：歲末迎新・農曆春節單字",
+                particles: ["🧧", "❄️", "🧨"],
+                words: [
+                    { en: "Winter", phonetic: "/ˈwɪn.tɚ/", zh: "冬天", icon: "❄️", example: "It is cold in winter." },
+                    { en: "Red Envelope", phonetic: "/red ˈen.və.loʊp/", zh: "紅包", icon: "🧧", example: "Kids love red envelopes." },
+                    { en: "Firecracker", phonetic: "/ˈfaɪrˌkræk.ɚ/", zh: "鞭炮", icon: "🧨", example: "Firecrackers scare the monster." },
+                    { en: "Reunion", phonetic: "/riːˈjuː.njən/", zh: "團圓", icon: "🍲", example: "We have a family reunion dinner." }
+                ],
+                triviaTitle: "Winter 冬季單字通關！",
+                triviaText: "農曆新年是 Lunar New Year，除夕圍爐叫 Reunion Dinner，壓歲錢紅包則是 Red Envelope！"
+            }
+        ];
+
+        // ================= 遊戲全域狀態與語音/音效系統 =================
+        let currentStage = 0;
         let score = 0;
         let soundEnabled = true;
         let synth = null;
 
-        // 初始化 Tone.js 音效合成器
         function initAudio() {
             if (!synth && typeof Tone !== 'undefined') {
                 synth = new Tone.PolySynth(Tone.Synth).toDestination();
@@ -240,20 +326,29 @@
                 initAudio();
                 if (Tone.context.state !== 'running') Tone.start();
                 const now = Tone.now();
-                if (type === 'click') {
-                    synth.triggerAttackRelease("C5", "16n", now);
-                } else if (type === 'success') {
-                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
-                } else if (type === 'error') {
-                    synth.triggerAttackRelease(["A3", "Ab3"], "8n", now);
-                } else if (type === 'win') {
+                if (type === 'click') synth.triggerAttackRelease("C5", "16n", now);
+                else if (type === 'flip') synth.triggerAttackRelease("G4", "32n", now);
+                else if (type === 'success') synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                else if (type === 'error') synth.triggerAttackRelease(["A3", "Ab3"], "8n", now);
+                else if (type === 'win') {
                     synth.triggerAttackRelease("C5", "8n", now);
                     synth.triggerAttackRelease("E5", "8n", now + 0.12);
                     synth.triggerAttackRelease("G5", "8n", now + 0.24);
                     synth.triggerAttackRelease("C6", "4n", now + 0.36);
                 }
-            } catch (e) {
-                console.log("Audio fallback");
+            } catch (e) {}
+        }
+
+        // 英語語音朗讀 (Web Speech API)
+        function speakWord(text, e) {
+            if (e) e.stopPropagation();
+            if (!soundEnabled) return;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
             }
         }
 
@@ -262,32 +357,9 @@
             document.getElementById('sound-toggle').innerText = soundEnabled ? '🔊 音效：開啟' : '🔇 音效：靜音';
         }
 
-        // ================= 背景主題與飄落粒子控制 =================
-        const seasonThemes = [
-            {
-                bg: "from-pink-100 via-rose-200 to-amber-100",
-                subtitle: "🌸 春季篇：萬物復甦・元宵祈福",
-                particles: ["🌸", "🏮", "✨"]
-            },
-            {
-                bg: "from-emerald-100 via-teal-200 to-cyan-100",
-                subtitle: "🌿 夏季篇：仲夏端午・龍舟競渡",
-                particles: ["🍃", "💧", "🎋"]
-            },
-            {
-                bg: "from-amber-100 via-orange-200 to-yellow-100",
-                subtitle: "🍁 秋季篇：秋高氣爽・月圓團圓",
-                particles: ["🍁", "🍂", "✨"]
-            },
-            {
-                bg: "from-red-100 via-rose-200 to-amber-200",
-                subtitle: "❄️ 冬季篇：歲末迎新・農曆春節",
-                particles: ["🧧", "❄️", "🧨"]
-            }
-        ];
-
+        // ================= 背景主題與飄落粒子 =================
         function updateTheme(stageIndex) {
-            const theme = seasonThemes[stageIndex] || seasonThemes[0];
+            const theme = seasonData[stageIndex] || seasonData[0];
             document.body.className = `bg-gradient-to-br ${theme.bg} min-h-screen flex flex-col justify-between text-slate-800 relative transition-all duration-1000`;
             document.getElementById('season-subtitle').innerText = theme.subtitle;
             spawnParticles(theme.particles);
@@ -296,7 +368,7 @@
         function spawnParticles(emojis) {
             const container = document.getElementById('particles-container');
             container.innerHTML = '';
-            for (let i = 0; i < 15; i++) {
+            for (let i = 0; i < 14; i++) {
                 const el = document.createElement('div');
                 el.className = 'particle text-xl sm:text-2xl opacity-60';
                 el.innerText = emojis[i % emojis.length];
@@ -372,32 +444,116 @@
             };
         }
 
+        // 載入關卡：先進入「單字卡翻牌學習階段」
         function loadStage(index) {
             currentStage = index;
             updateTheme(index);
+            renderFlashcardStudy(index);
+        }
+
+        // ================= 階段 A：互動翻轉單字卡學習 =================
+        function renderFlashcardStudy(stageIndex) {
+            const data = seasonData[stageIndex];
+            const tag = document.getElementById('stage-tag');
+            tag.className = `px-3 py-1 rounded-full text-xs font-black tracking-wider ${data.tagClass}`;
+            tag.innerText = `Stage ${stageIndex + 1}: ${data.nameEn}`;
+            
+            document.getElementById('mode-badge').innerText = "📖 單字卡學習 (Flashcards)";
+            document.getElementById('mode-badge').className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700";
+            document.getElementById('stage-title').innerText = `${data.nameZh}・核心單字卡`;
+            document.getElementById('stage-desc').innerText = "點擊單字卡可「翻面」查看中文與例句，點擊 🔊 可聽英語發音！記熟後即可開始闖關。";
+
             const arena = document.getElementById('game-arena');
             arena.innerHTML = '';
 
-            if (index === 0) setupSpringStage();
-            else if (index === 1) setupSummerStage();
-            else if (index === 2) setupAutumnStage();
-            else if (index === 3) setupWinterStage();
+            const grid = document.createElement('div');
+            grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-6";
+
+            data.words.forEach((word) => {
+                const cardWrapper = document.createElement('div');
+                cardWrapper.className = "perspective h-40 cursor-pointer";
+                
+                const cardInner = document.createElement('div');
+                cardInner.className = "preserve-3d relative w-full h-full rounded-2xl shadow-md border-2 border-slate-200 bg-white";
+
+                // 正面：圖示 + 英文單字 + 音標 + 發音鈕
+                const front = document.createElement('div');
+                front.className = "backface-hidden absolute inset-0 flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-b from-white to-slate-50";
+                front.innerHTML = `
+                    <button class="speak-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center text-sm shadow-sm" title="聽發音">🔊</button>
+                    <span class="text-4xl mb-1">${word.icon}</span>
+                    <div class="en-font text-2xl font-bold text-slate-800">${word.en}</div>
+                    <div class="text-xs text-slate-400 font-mono mt-0.5">${word.phonetic}</div>
+                    <span class="text-[10px] text-indigo-500 font-bold mt-1.5">👆 點擊翻面看中文</span>
+                `;
+
+                // 背面：中文解釋 + 英文例句 + 發音鈕
+                const back = document.createElement('div');
+                back.className = "backface-hidden rotate-y-180 absolute inset-0 flex flex-col items-center justify-center p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-center";
+                back.innerHTML = `
+                    <button class="speak-ex-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-indigo-200 hover:bg-indigo-300 text-indigo-800 flex items-center justify-center text-sm shadow-sm" title="朗讀例句">🗣️</button>
+                    <div class="text-xl font-black text-indigo-900 mb-1">${word.zh}</div>
+                    <div class="en-font text-sm text-indigo-700 font-medium bg-white/80 px-3 py-1.5 rounded-xl border border-indigo-100">
+                        "${word.example}"
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold mt-2">👆 點擊翻回正面</span>
+                `;
+
+                front.querySelector('.speak-btn').onclick = (e) => speakWord(word.en, e);
+                back.querySelector('.speak-ex-btn').onclick = (e) => speakWord(word.example, e);
+
+                cardWrapper.onclick = () => {
+                    playSound('flip');
+                    cardInner.classList.toggle('rotate-y-180');
+                    if (cardInner.classList.contains('rotate-y-180')) {
+                        speakWord(word.en);
+                    }
+                };
+
+                cardInner.appendChild(front);
+                cardInner.appendChild(back);
+                cardWrapper.appendChild(cardInner);
+                grid.appendChild(cardWrapper);
+            });
+
+            const startQuizBtn = document.createElement('button');
+            startQuizBtn.className = "game-btn px-8 py-3.5 bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-black text-lg rounded-2xl cursor-pointer flex items-center gap-2";
+            startQuizBtn.innerHTML = `<span>⚔️</span> 我記住了！進入單字闖關`;
+            startQuizBtn.onclick = () => {
+                playSound('click');
+                startStageChallenge(stageIndex);
+            };
+
+            arena.appendChild(grid);
+            arena.appendChild(startQuizBtn);
         }
 
-        function completeStage(triviaTitle, triviaText) {
+        // ================= 階段 B：四季專屬英語單字挑戰 =================
+        function startStageChallenge(index) {
+            document.getElementById('mode-badge').innerText = "⚔️ 單字闖關挑戰";
+            document.getElementById('mode-badge').className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700";
+
+            if (index === 0) setupSpringChallenge();
+            else if (index === 1) setupSummerChallenge();
+            else if (index === 2) setupAutumnChallenge();
+            else if (index === 3) setupWinterChallenge();
+        }
+
+        function completeStage() {
+            const data = seasonData[currentStage];
             playSound('win');
             unlockBadge(currentStage);
             const isLast = currentStage === 3;
             showModal(
-                seasonThemes[currentStage].particles[0],
-                `✨ ${triviaTitle}`,
-                triviaText,
-                isLast ? "領取四季大師證書 🏆" : "前往下一季節 ➡️",
+                data.particles[0],
+                `✨ ${data.triviaTitle}`,
+                data.triviaText,
+                isLast ? "領取英語大師證書 🏆" : "學習下一季節單字 ➡️",
                 () => {
                     if (isLast) {
                         document.getElementById('screen-game').classList.add('hidden');
                         document.getElementById('screen-victory').classList.remove('hidden');
-                        document.getElementById('final-score').innerText = `${score} 分`;
+                        document.getElementById('final-score').innerText = `${score} PTS`;
                     } else {
                         loadStage(currentStage + 1);
                     }
@@ -405,260 +561,265 @@
             );
         }
 
-        // ================= 第一關：春季・元宵祈福天燈 =================
-        function setupSpringStage() {
-            const tag = document.getElementById('stage-tag');
-            tag.className = "px-3 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700";
-            tag.innerText = "第一關：春季・元宵節";
-            document.getElementById('stage-title').innerText = "點亮祈福天燈";
-            document.getElementById('stage-desc').innerText = "元宵夜裡，請依序點擊 5 盞尚未點亮的天燈，寫下祝福並讓它們升空！";
+        // 第一關挑戰：春季・點亮正確英文天燈 (看中文選英文)
+        function setupSpringChallenge() {
+            const words = seasonData[0].words;
+            let qIdx = 0;
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
 
-            const wishes = ["平安健康", "學業進步", "心想事成", "闔家歡樂", "好運連連"];
-            let litCount = 0;
+            document.getElementById('stage-title').innerText = "天燈祈福：看中文選單字";
+            document.getElementById('stage-desc').innerText = "根據上方提示的中文與圖示，點擊對應的英文單字天燈！";
 
-            const arena = document.getElementById('game-arena');
-            const grid = document.createElement('div');
-            grid.className = "grid grid-cols-3 sm:grid-cols-5 gap-4 w-full py-4";
-
-            wishes.forEach((wish, idx) => {
-                const card = document.createElement('button');
-                card.className = "flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-100 border-2 border-slate-300 transition-all duration-500 cursor-pointer hover:scale-105";
-                card.innerHTML = `
-                    <span class="text-5xl mb-2 filter grayscale opacity-60 transition-all duration-500" id="lantern-icon-${idx}">🏮</span>
-                    <span class="text-xs font-bold text-slate-500" id="lantern-text-${idx}">點擊點燈</span>
+            function renderQ() {
+                const target = shuffled[qIdx];
+                const arena = document.getElementById('game-arena');
+                arena.innerHTML = `
+                    <div class="bg-pink-50 border-2 border-pink-200 rounded-2xl p-5 mb-6 text-center w-full max-w-md">
+                        <span class="text-xs font-black text-pink-500">第 ${qIdx + 1} / ${shuffled.length} 盞天燈</span>
+                        <div class="text-5xl my-2">${target.icon}</div>
+                        <div class="text-2xl font-black text-slate-800">${target.zh}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 w-full max-w-md" id="lantern-choices"></div>
                 `;
-                card.onclick = () => {
-                    if (card.dataset.lit === "true") return;
-                    card.dataset.lit = "true";
-                    playSound('success');
-                    updateScore(50);
-                    litCount++;
 
-                    card.className = "flex flex-col items-center justify-center p-4 rounded-2xl bg-gradient-to-t from-amber-100 to-rose-100 border-2 border-amber-400 shadow-lg transform -translate-y-3 transition-all duration-700";
-                    const icon = document.getElementById(`lantern-icon-${idx}`);
-                    icon.classList.remove('grayscale', 'opacity-60');
-                    icon.classList.add('animate-bounce');
-                    const txt = document.getElementById(`lantern-text-${idx}`);
-                    txt.innerText = wish;
-                    txt.className = "text-xs font-black text-rose-600";
+                const box = document.getElementById('lantern-choices');
+                const options = [...words].sort(() => Math.random() - 0.5);
 
-                    if (litCount === wishes.length) {
-                        setTimeout(() => {
-                            completeStage(
-                                "春季通關！元宵節小百科",
-                                "農曆正月十五為「元宵節」，又稱上元節。傳統習俗包含賞花燈、猜燈謎、吃元宵以及放天燈祈福，象徵新年第一個圓月帶來的光明與希望！"
-                            );
-                        }, 700);
-                    }
-                };
-                grid.appendChild(card);
-            });
-
-            arena.appendChild(grid);
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "game-btn p-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 flex flex-col items-center justify-center cursor-pointer";
+                    btn.innerHTML = `
+                        <span class="text-2xl mb-1">🏮</span>
+                        <span class="en-font text-xl font-bold text-rose-600">${opt.en}</span>
+                    `;
+                    btn.onclick = () => {
+                        speakWord(opt.en);
+                        if (opt.en === target.en) {
+                            playSound('success');
+                            updateScore(60);
+                            qIdx++;
+                            if (qIdx < shuffled.length) renderQ();
+                            else completeStage();
+                        } else {
+                            playSound('error');
+                            btn.classList.add('opacity-40', 'bg-slate-100');
+                        }
+                    };
+                    box.appendChild(btn);
+                });
+            }
+            renderQ();
         }
 
-        // ================= 第二關：夏季・端午龍舟競渡 =================
-        function setupSummerStage() {
-            const tag = document.getElementById('stage-tag');
-            tag.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-700";
-            tag.innerText = "第二關：夏季・端午節";
-            document.getElementById('stage-title').innerText = "熱血龍舟奪標賽";
-            document.getElementById('stage-desc').innerText = "快速點擊下方「奮力划槳」按鈕（或按空白鍵），讓龍舟衝向終點奪得錦標！";
+        // 第二關挑戰：夏季・龍舟英漢連連看配對
+        function setupSummerChallenge() {
+            const words = seasonData[1].words;
+            document.getElementById('stage-title').innerText = "龍舟競渡：英漢單字配對";
+            document.getElementById('stage-desc').innerText = "先點選一個「英文單字」，再點選對應的「中文意思」，配對成功即可推進龍舟！";
 
-            let progress = 0;
-            const target = 100;
-            let finished = false;
+            let selectedEn = null;
+            let matchedCount = 0;
 
             const arena = document.getElementById('game-arena');
             arena.innerHTML = `
-                <div class="w-full bg-gradient-to-r from-cyan-200 via-blue-300 to-teal-300 rounded-2xl p-6 relative overflow-hidden border-2 border-blue-400 shadow-inner mb-6">
-                    <!-- 終點旗幟 -->
-                    <div class="absolute right-4 top-2 bottom-2 border-r-4 border-dashed border-red-500 flex items-center pr-2">
-                        <span class="text-3xl animate-pulse">🚩</span>
+                <div class="w-full bg-cyan-100 rounded-2xl p-3 mb-5 border border-cyan-300 flex items-center gap-3">
+                    <span class="text-2xl">🐉🚣</span>
+                    <div class="flex-grow bg-white/70 h-3 rounded-full overflow-hidden">
+                        <div id="summer-bar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
                     </div>
-                    <!-- 龍舟圖示 -->
-                    <div id="dragon-boat" class="text-5xl transition-all duration-100 inline-block transform -scale-x-100" style="margin-left: 0%;">
-                        🐉🚣
-                    </div>
-                    <div class="w-full bg-white/50 h-3 rounded-full mt-4 overflow-hidden">
-                        <div id="boat-bar" class="bg-emerald-500 h-full w-0 transition-all duration-100"></div>
-                    </div>
+                    <span class="text-xl">🚩</span>
                 </div>
-                <button id="paddle-btn" class="game-btn px-10 py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-xl rounded-2xl cursor-pointer flex items-center gap-2">
-                    <span>🥁</span> 奮力划槳！(連點加速)
-                </button>
+                <div class="grid grid-cols-2 gap-4 w-full" id="match-grid">
+                    <div class="flex flex-col gap-3" id="en-col"></div>
+                    <div class="flex flex-col gap-3" id="zh-col"></div>
+                </div>
             `;
 
-            const paddleBtn = document.getElementById('paddle-btn');
-            const boat = document.getElementById('dragon-boat');
-            const bar = document.getElementById('boat-bar');
+            const enCol = document.getElementById('en-col');
+            const zhCol = document.getElementById('zh-col');
 
-            const rowAction = () => {
-                if (finished) return;
-                playSound('click');
-                progress += 6.5;
-                if (progress > target) progress = target;
-                
-                boat.style.marginLeft = `${progress * 0.78}%`;
-                bar.style.width = `${progress}%`;
+            const enList = [...words].sort(() => Math.random() - 0.5);
+            const zhList = [...words].sort(() => Math.random() - 0.5);
 
-                if (progress >= target) {
-                    finished = true;
-                    updateScore(250);
-                    setTimeout(() => {
-                        completeStage(
-                            "夏季通關！端午節小百科",
-                            "農曆五月初五為「端午節」。為了紀念愛國詩人屈原並驅除仲夏瘟疫，人們會舉行熱鬧的划龍舟競賽、吃粽子、掛艾草與菖蒲，並配戴香包祈求平安！"
-                        );
-                    }, 400);
-                }
-            };
-
-            paddleBtn.onclick = rowAction;
-        }
-
-        // ================= 第三關：秋季・中秋月圓配對 =================
-        function setupAutumnStage() {
-            const tag = document.getElementById('stage-tag');
-            tag.className = "px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800";
-            tag.innerText = "第三關：秋季・中秋節";
-            document.getElementById('stage-title').innerText = "中秋美食記憶配對";
-            document.getElementById('stage-desc').innerText = "翻開卡片，找出所有成雙成對的中秋應景元素（共 4 組）！";
-
-            const items = ["🌕", "🥮", "🐇", "🍊"];
-            let cards = [...items, ...items].sort(() => Math.random() - 0.5);
-            let flipped = [];
-            let matched = 0;
-            let lockBoard = false;
-
-            const arena = document.getElementById('game-arena');
-            const grid = document.createElement('div');
-            grid.className = "grid grid-cols-4 gap-3 sm:gap-4 w-full max-w-md mx-auto";
-
-            cards.forEach((emoji, index) => {
-                const cardBtn = document.createElement('button');
-                cardBtn.className = "h-20 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white font-black text-3xl sm:text-4xl shadow-md flex items-center justify-center cursor-pointer transition-transform transform hover:scale-105";
-                cardBtn.innerText = "❓";
-                cardBtn.dataset.emoji = emoji;
-                cardBtn.dataset.index = index;
-
-                cardBtn.onclick = () => {
-                    if (lockBoard || cardBtn.dataset.flipped === "true") return;
-                    
-                    playSound('click');
-                    cardBtn.innerText = emoji;
-                    cardBtn.className = "h-20 sm:h-24 rounded-2xl bg-white border-2 border-amber-400 text-3xl sm:text-4xl shadow-inner flex items-center justify-center transition-all";
-                    cardBtn.dataset.flipped = "true";
-                    flipped.push(cardBtn);
-
-                    if (flipped.length === 2) {
-                        lockBoard = true;
-                        const [c1, c2] = flipped;
-                        if (c1.dataset.emoji === c2.dataset.emoji) {
-                            playSound('success');
-                            updateScore(60);
-                            matched++;
-                            c1.classList.add('bg-amber-50', 'ring-2', 'ring-amber-400');
-                            c2.classList.add('bg-amber-50', 'ring-2', 'ring-amber-400');
-                            flipped = [];
-                            lockBoard = false;
-
-                            if (matched === items.length) {
-                                setTimeout(() => {
-                                    completeStage(
-                                        "秋季通關！中秋節小百科",
-                                        "農曆八月十五為「中秋節」。這天月亮最圓最亮，象徵「月圓人團圓」。家家戶戶會一起賞月、品嚐月餅與文旦柚子，還有玉兔搗藥的美麗傳說！"
-                                    );
-                                }, 500);
-                            }
-                        } else {
-                            setTimeout(() => {
-                                playSound('error');
-                                [c1, c2].forEach(c => {
-                                    c.innerText = "❓";
-                                    c.dataset.flipped = "false";
-                                    c.className = "h-20 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white font-black text-3xl sm:text-4xl shadow-md flex items-center justify-center cursor-pointer transition-transform transform hover:scale-105";
-                                });
-                                flipped = [];
-                                lockBoard = false;
-                            }, 700);
-                        }
-                    }
+            enList.forEach(w => {
+                const btn = document.createElement('button');
+                btn.className = "game-btn py-3.5 px-4 bg-white border-2 border-emerald-300 rounded-xl en-font text-lg font-bold text-emerald-800 cursor-pointer";
+                btn.innerText = `🔊 ${w.en}`;
+                btn.dataset.en = w.en;
+                btn.onclick = () => {
+                    if (btn.disabled) return;
+                    speakWord(w.en);
+                    document.querySelectorAll('#en-col button').forEach(b => b.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-50'));
+                    btn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
+                    selectedEn = btn;
                 };
-                grid.appendChild(cardBtn);
+                enCol.appendChild(btn);
             });
 
-            arena.appendChild(grid);
+            zhList.forEach(w => {
+                const btn = document.createElement('button');
+                btn.className = "game-btn py-3.5 px-4 bg-emerald-50 border-2 border-emerald-200 rounded-xl font-bold text-slate-800 cursor-pointer";
+                btn.innerText = `${w.icon} ${w.zh}`;
+                btn.dataset.en = w.en;
+                btn.onclick = () => {
+                    if (btn.disabled || !selectedEn) return;
+                    if (selectedEn.dataset.en === btn.dataset.en) {
+                        playSound('success');
+                        updateScore(65);
+                        matchedCount++;
+                        document.getElementById('summer-bar').style.width = `${(matchedCount / words.length) * 100}%`;
+
+                        [selectedEn, btn].forEach(el => {
+                            el.disabled = true;
+                            el.className = "py-3.5 px-4 bg-emerald-500 text-white rounded-xl font-bold opacity-60 cursor-default";
+                        });
+                        selectedEn = null;
+
+                        if (matchedCount === words.length) {
+                            setTimeout(completeStage, 500);
+                        }
+                    } else {
+                        playSound('error');
+                        selectedEn.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-50');
+                        selectedEn = null;
+                    }
+                };
+                zhCol.appendChild(btn);
+            });
         }
 
-        // ================= 第四關：冬季・春節年俗大考驗 =================
-        function setupWinterStage() {
-            const tag = document.getElementById('stage-tag');
-            tag.className = "px-3 py-1 rounded-full text-xs font-black bg-red-100 text-red-700";
-            tag.innerText = "第四關：冬季・農曆新年";
-            document.getElementById('stage-title').innerText = "新春年俗智慧王";
-            document.getElementById('stage-desc').innerText = "回答 2 道關於農曆新年的傳統習俗問題，完成最終挑戰！";
+        // 第三關挑戰：秋季・聽音辨字翻牌挑戰
+        function setupAutumnChallenge() {
+            const words = seasonData[2].words;
+            document.getElementById('stage-title').innerText = "中秋賞月：聽音辨字大考驗";
+            document.getElementById('stage-desc').innerText = "點擊喇叭聽取英語發音，選出正確的單字卡片！";
 
-            const questions = [
-                {
-                    q: "傳說中，古時候人們在除夕夜貼紅春聯、放鞭炮，是為了嚇跑哪一隻怪獸？",
-                    options: ["🐉 龍王", "👹 年獸", "🦊 九尾狐"],
-                    answer: 1
-                },
-                {
-                    q: "過年吃年夜飯時，餐桌上常有一道「魚」，象徵什麼吉祥寓意？",
-                    options: ["🐟 年年有餘", "🚀 一飛沖天", "💰 招財進寶"],
-                    answer: 0
-                }
-            ];
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            let qIdx = 0;
 
-            let qIndex = 0;
-
-            function renderQuestion() {
+            function renderAudioQ() {
+                const target = shuffled[qIdx];
                 const arena = document.getElementById('game-arena');
-                const current = questions[qIndex];
                 arena.innerHTML = `
-                    <div class="w-full bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-5 text-center">
-                        <span class="text-xs font-black text-red-500">第 ${qIndex + 1} / ${questions.length} 題</span>
-                        <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-2">${current.q}</h4>
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 mb-6 text-center w-full max-w-md">
+                        <span class="text-xs font-black text-amber-600">Listening 第 ${qIdx + 1} / ${shuffled.length} 題</span>
+                        <div class="my-4">
+                            <button id="big-speak-btn" class="game-btn w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white text-4xl shadow-lg cursor-pointer mx-auto flex items-center justify-center">
+                                🔊
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 font-bold">點擊喇叭重聽發音</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full" id="quiz-options"></div>
+                    <div class="grid grid-cols-2 gap-3 w-full max-w-md" id="audio-options"></div>
                 `;
 
-                const optContainer = document.getElementById('quiz-options');
-                current.options.forEach((opt, idx) => {
+                document.getElementById('big-speak-btn').onclick = () => speakWord(target.en);
+                setTimeout(() => speakWord(target.en), 200);
+
+                const optGrid = document.getElementById('audio-options');
+                [...words].sort(() => Math.random() - 0.5).forEach(opt => {
                     const btn = document.createElement('button');
-                    btn.className = "game-btn py-4 px-4 bg-white hover:bg-red-50 border-2 border-red-300 text-slate-800 font-black rounded-2xl text-base cursor-pointer";
-                    btn.innerText = opt;
+                    btn.className = "game-btn p-4 bg-white hover:bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center cursor-pointer";
+                    btn.innerHTML = `
+                        <span class="text-3xl mb-1">${opt.icon}</span>
+                        <span class="en-font text-lg font-bold text-slate-800">${opt.en}</span>
+                        <span class="text-xs text-slate-500">${opt.zh}</span>
+                    `;
                     btn.onclick = () => {
-                        if (idx === current.answer) {
+                        if (opt.en === target.en) {
                             playSound('success');
-                            updateScore(130);
-                            qIndex++;
-                            if (qIndex < questions.length) {
-                                renderQuestion();
-                            } else {
-                                completeStage(
-                                    "冬季通關！農曆新年小百科",
-                                    "「農曆春節」是一年中最重要的傳統節日！從除夕圍爐守歲、發壓歲錢，到大年初一走春拜年，處處洋溢著辭舊迎新、吉祥如意的美好祝福！"
-                                );
-                            }
+                            updateScore(65);
+                            qIdx++;
+                            if (qIdx < shuffled.length) renderAudioQ();
+                            else completeStage();
                         } else {
                             playSound('error');
-                            btn.classList.add('bg-slate-200', 'text-slate-400', 'border-slate-300');
-                            btn.innerText = "❌ 再想想看";
+                            btn.classList.add('opacity-40');
                         }
                     };
-                    optContainer.appendChild(btn);
+                    optGrid.appendChild(btn);
                 });
             }
+            renderAudioQ();
+        }
 
-            renderQuestion();
+        // 第四關挑戰：冬季・春節字母重組拼字王
+        function setupWinterChallenge() {
+            const words = [
+                { en: "WINTER", zh: "冬天", icon: "❄️" },
+                { en: "REUNION", zh: "團圓", icon: "🍲" }
+            ];
+            document.getElementById('stage-title').innerText = "新春拼字王：重組單字字母";
+            document.getElementById('stage-desc').innerText = "依序點擊下方的打亂字母方塊，拼出正確的冬季節慶英語單字！";
+
+            let qIdx = 0;
+
+            function renderSpelling() {
+                const target = words[qIdx];
+                let currentInput = "";
+                const letters = target.en.split('').sort(() => Math.random() - 0.5);
+
+                const arena = document.getElementById('game-arena');
+                arena.innerHTML = `
+                    <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-5 mb-5 text-center w-full max-w-md">
+                        <span class="text-xs font-black text-red-500">拼字挑戰 ${qIdx + 1} / ${words.length}</span>
+                        <div class="text-4xl my-2">${target.icon}</div>
+                        <div class="text-xl font-black text-slate-800 mb-3">${target.zh}</div>
+                        <div id="spell-display" class="en-font text-3xl font-black tracking-widest text-red-600 bg-white py-3 px-4 rounded-xl border-2 border-dashed border-red-300 min-h-[56px]">
+                            _ _ _ _ _
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2.5 mb-4" id="letter-pool"></div>
+                    <button id="clear-spell" class="text-xs font-bold text-slate-500 hover:text-red-600 underline cursor-pointer">🔄 重新拼寫</button>
+                `;
+
+                const display = document.getElementById('spell-display');
+                const pool = document.getElementById('letter-pool');
+
+                function updateDisplay() {
+                    display.innerText = currentInput.padEnd(target.en.length, '_').split('').join(' ');
+                }
+                updateDisplay();
+
+                letters.forEach(char => {
+                    const btn = document.createElement('button');
+                    btn.className = "game-btn w-12 h-12 bg-white border-2 border-red-300 rounded-xl en-font text-2xl font-black text-slate-800 cursor-pointer hover:bg-red-50";
+                    btn.innerText = char;
+                    btn.onclick = () => {
+                        playSound('click');
+                        btn.disabled = true;
+                        btn.classList.add('opacity-30');
+                        currentInput += char;
+                        updateDisplay();
+
+                        if (currentInput.length === target.en.length) {
+                            if (currentInput === target.en) {
+                                playSound('success');
+                                speakWord(target.en);
+                                updateScore(130);
+                                setTimeout(() => {
+                                    qIdx++;
+                                    if (qIdx < words.length) renderSpelling();
+                                    else completeStage();
+                                }, 600);
+                            } else {
+                                playSound('error');
+                                setTimeout(() => renderSpelling(), 600);
+                            }
+                        }
+                    };
+                    pool.appendChild(btn);
+                });
+
+                document.getElementById('clear-spell').onclick = () => renderSpelling();
+            }
+
+            renderSpelling();
         }
 
         // 初始化頁面粒子效果
         window.onload = () => {
-            spawnParticles(seasonThemes[0].particles);
+            spawnParticles(seasonData[0].particles);
         };
     </script>
 </body>
